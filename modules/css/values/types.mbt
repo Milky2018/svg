@@ -4,12 +4,13 @@
 
 ///|
 /// Step timing function jump position.
+#derive(Debug, Eq)
 pub(all) enum StepPosition {
   Start
   End
   JumpNone
   JumpBoth
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for StepPosition with fn output(self, logger) {
@@ -23,10 +24,11 @@ pub impl Show for StepPosition with fn output(self, logger) {
 
 ///|
 /// One point in a CSS `linear()` easing function.
+#derive(Debug, Eq)
 pub(all) struct LinearEasingPoint {
   input : Double
   output : Double
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for LinearEasingPoint with fn output(self, logger) {
@@ -48,6 +50,7 @@ pub fn LinearEasingPoint::new(
 ///|
 /// CSS easing/timing-function value without binding it to transitions or
 /// animations. Consumers can sample it against normalized progress `[0, 1]`.
+#derive(Debug, Eq)
 pub(all) enum Easing {
   Linear
   Ease
@@ -87,7 +90,7 @@ pub(all) enum Easing {
   LinearFunction(Array[LinearEasingPoint])
   CubicBezier(Double, Double, Double, Double)
   Steps(Int32, StepPosition)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Eased value at one point in an interpolation sequence.

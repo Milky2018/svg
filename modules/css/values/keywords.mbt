@@ -1,5 +1,6 @@
 ///|
 /// CSS display property
+#derive(Debug, Eq)
 pub(all) enum Display {
   Block
   Inline
@@ -21,28 +22,31 @@ pub(all) enum Display {
   None
   Contents
   FlowRoot
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS position property
+#derive(Debug, Eq)
 pub(all) enum Position {
   Static
   Relative
   Absolute
   Fixed
-} derive(Debug, Eq)
+}
 
 ///|
 /// Flex direction
+#derive(Debug, Eq)
 pub(all) enum FlexDirection {
   Row
   RowReverse
   Column
   ColumnReverse
-} derive(Debug, Eq)
+}
 
 ///|
 /// Alignment for justify-content, align-items, etc.
+#derive(Debug, Eq)
 pub(all) enum Alignment {
   Start
   End
@@ -56,18 +60,20 @@ pub(all) enum Alignment {
   SpaceEvenly
   Stretch
   Baseline
-} derive(Debug, Eq)
+}
 
 ///|
 /// Flex wrap mode
+#derive(Debug, Eq)
 pub(all) enum FlexWrap {
   NoWrap
   Wrap
   WrapReverse
-} derive(Debug, Eq)
+}
 
 ///|
 /// Align-self value (can override align-items for individual items)
+#derive(Debug, Eq)
 pub(all) enum AlignSelf {
   Auto
   Start
@@ -75,92 +81,102 @@ pub(all) enum AlignSelf {
   Center
   Stretch
   Baseline
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS float property
+#derive(Debug, Eq)
 pub(all) enum CssFloat {
   None
   Left
   Right
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS clear property
+#derive(Debug, Eq)
 pub(all) enum Clear {
   None
   Left
   Right
   Both
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS overflow property
+#derive(Debug, Eq)
 pub(all) enum Overflow {
   Visible
   Hidden
   Clip
   Scroll
   Auto
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS box-sizing property
+#derive(Debug, Eq)
 pub(all) enum BoxSizing {
   ContentBox
   BorderBox
-} derive(Debug, Eq)
+}
 
 ///|
 /// Grid auto-flow direction
+#derive(Debug, Eq)
 pub(all) enum GridAutoFlow {
   Row
   Column
   RowDense
   ColumnDense
-} derive(Debug, Eq)
+}
 
 ///|
 /// Kind of a grid template axis (grid-template-columns / -rows).
 /// `Explicit` is the normal `<track-list>` (or `none` when the track array is
 /// empty); `Subgrid` / `Masonry` are the alternative axis values.
+#derive(Debug, Eq)
 pub(all) enum GridTemplateKind {
   Explicit
   Subgrid
   Masonry
-} derive(Debug, Eq)
+}
 
 ///|
 /// `animation-direction` value.
+#derive(Debug, Eq)
 pub(all) enum AnimationDirection {
   Normal
   Reverse
   Alternate
   AlternateReverse
-} derive(Debug, Eq)
+}
 
 ///|
 /// `animation-fill-mode` value.
+#derive(Debug, Eq)
 pub(all) enum AnimationFillMode {
   None
   Forwards
   Backwards
   Both
-} derive(Debug, Eq)
+}
 
 ///|
 /// `animation-play-state` value.
+#derive(Debug, Eq)
 pub(all) enum AnimationPlayState {
   Running
   Paused
-} derive(Debug, Eq)
+}
 
 ///|
 /// `animation-iteration-count` value (`<number>` or `infinite`).
+#derive(Debug, Eq)
 pub(all) enum AnimationIterationCount {
   Count(Double)
   Infinite
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for AnimationDirection with fn output(self, logger) {
@@ -203,6 +219,7 @@ pub impl Show for AnimationIterationCount with fn output(self, logger) {
 
 ///|
 /// Grid line placement for grid items
+#derive(Debug, Eq)
 pub(all) enum GridPlacement {
   Auto
   Line(Int32)
@@ -216,10 +233,11 @@ pub(all) enum GridPlacement {
   // `span && <integer>? && <custom-ident>`, e.g. `grid-column: span 2 foo`:
   // span until the Nth line named `foo` (N defaults to 1).
   SpanNamed(Int32, String)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Single track sizing function (non-repeating)
+#derive(Debug, Eq)
 pub(all) enum SingleTrackSizing {
   Length(Double)
   Percent(Double)
@@ -230,18 +248,20 @@ pub(all) enum SingleTrackSizing {
   MinMax(MinTrackSizing, MaxTrackSizing)
   FitContentLength(Double)
   FitContentPercent(Double)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Repeat count for repeat() function
+#derive(Debug, Eq)
 pub(all) enum RepeatCount {
   Count(Int32)
   AutoFill
   AutoFit
-} derive(Debug, Eq)
+}
 
 ///|
 /// Track sizing function for grid-template-rows/columns
+#derive(Debug, Eq)
 pub(all) enum TrackSizingFunction {
   Length(Double)
   Percent(Double)
@@ -256,20 +276,22 @@ pub(all) enum TrackSizingFunction {
   Repeat(RepeatCount, Array[SingleTrackSizing], Array[Array[String]])
   FitContentLength(Double)
   FitContentPercent(Double)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Minimum track sizing function for minmax()
+#derive(Debug, Eq)
 pub(all) enum MinTrackSizing {
   Length(Double)
   Percent(Double)
   Auto
   MinContent
   MaxContent
-} derive(Debug, Eq)
+}
 
 ///|
 /// Maximum track sizing function for minmax()
+#derive(Debug, Eq)
 pub(all) enum MaxTrackSizing {
   Length(Double)
   Percent(Double)
@@ -277,14 +299,15 @@ pub(all) enum MaxTrackSizing {
   Auto
   MinContent
   MaxContent
-} derive(Debug, Eq)
+}
 
 ///|
 /// Grid line range (start and end)
+#derive(Debug, Eq)
 pub(all) struct GridLine {
   start : GridPlacement
   end : GridPlacement
-} derive(Debug, Eq)
+}
 
 ///|
 let grid_line_auto : GridLine = { start: Auto, end: Auto, }

@@ -6,13 +6,14 @@
 /// CSS clip property value
 /// clip: rect(top, right, bottom, left) or auto
 /// Note: This is a deprecated property, but still widely used for accessibility
+#derive(Debug, Eq)
 pub(all) enum ClipRect {
   /// clip: auto (no clipping)
   Auto
   /// clip: rect(top, right, bottom, left)
   /// Values are offsets from the element's edges
   Rect(top~ : Double, right~ : Double, bottom~ : Double, left~ : Double)
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for ClipRect with fn output(self, logger) {

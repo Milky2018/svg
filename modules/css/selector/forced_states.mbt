@@ -4,13 +4,14 @@
 /// on a target element.
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ForcedPseudoStates {
   hover : Bool
   focus : Bool
   active : Bool
   focus_visible : Bool
   focus_within : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for ForcedPseudoStates with fn output(self, logger) {

@@ -501,11 +501,12 @@ pub impl Show for SelectorList with fn output(self, logger) {
 /// a: ID selectors count
 /// b: class selectors, attribute selectors, pseudo-classes count
 /// c: type selectors, pseudo-elements count
+#derive(Eq, Compare)
 pub(all) struct Specificity {
   a : Int32
   b : Int32
   c : Int32
-} derive(Eq, Compare)
+}
 
 ///|
 pub impl Show for Specificity with fn output(self, logger) {

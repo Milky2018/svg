@@ -1,5 +1,6 @@
 ///|
 /// CSS border-style values, ordered by conflict resolution priority (higher wins).
+#derive(Debug, Eq)
 pub(all) enum BorderStyle {
   None // 0 - lowest priority
   Inset // 1
@@ -11,7 +12,7 @@ pub(all) enum BorderStyle {
   Solid // 7
   Double // 8
   Hidden // 9 - highest priority (suppresses border)
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn BorderStyle::priority(self : BorderStyle) -> Int32 {
@@ -31,49 +32,55 @@ pub fn BorderStyle::priority(self : BorderStyle) -> Int32 {
 
 ///|
 /// CSS border-collapse property (for tables)
+#derive(Debug, Eq)
 pub(all) enum BorderCollapse {
   Separate // Default - borders have spacing
   Collapse // Adjacent borders merge
-} derive(Debug, Eq)
+}
 
 ///|
 /// Table layout algorithm
+#derive(Debug, Eq)
 pub(all) enum TableLayout {
   Auto // Default - column widths based on content
   Fixed // Column widths based on first row only
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS caption-side property (for table captions)
+#derive(Debug, Eq)
 pub(all) enum CaptionSide {
   Top // Caption above the table (default)
   Bottom // Caption below the table
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS white-space property (for text wrapping)
+#derive(Debug, Eq)
 pub(all) enum WhiteSpace {
   Normal // Default - collapse whitespace, wrap text
   Nowrap // Collapse whitespace, no wrapping
   Pre // Preserve whitespace, only wrap at newlines
   PreWrap // Preserve whitespace, wrap when needed
   PreLine // Collapse whitespace, wrap at newlines
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS text-overflow property.
+#derive(Debug, Eq)
 pub(all) enum TextOverflow {
   Clip
   Ellipsis
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS writing-mode property (for text direction and flow)
+#derive(Debug, Eq)
 pub(all) enum WritingMode {
   HorizontalTb // Default - left-to-right, top-to-bottom
   VerticalRl // Top-to-bottom, right-to-left (e.g., traditional Japanese)
   VerticalLr // Top-to-bottom, left-to-right (e.g., Mongolian)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Check if writing mode is vertical
@@ -96,10 +103,11 @@ pub fn WritingMode::is_block_rtl(self : WritingMode) -> Bool {
 
 ///|
 /// CSS direction property (for inline text direction)
+#derive(Debug, Eq)
 pub(all) enum Direction {
   Ltr // Left-to-right (default)
   Rtl // Right-to-left (e.g., Arabic, Hebrew)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Check if direction is right-to-left
@@ -112,6 +120,7 @@ pub fn Direction::is_rtl(self : Direction) -> Bool {
 
 ///|
 /// CSS text-align property
+#derive(Debug, Eq)
 pub(all) enum TextAlign {
   Start
   End
@@ -119,31 +128,34 @@ pub(all) enum TextAlign {
   Right
   Center
   Justify
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS scroll-snap-type axis
+#derive(Debug, Eq)
 pub(all) enum ScrollSnapAxis {
   None
   X
   Y
   Both
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS scroll-snap-type strictness
+#derive(Debug, Eq)
 pub(all) enum ScrollSnapStrictness {
   None
   Mandatory
   Proximity
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS scroll-snap-type value
+#derive(Debug, Eq)
 pub(all) struct ScrollSnapType {
   axis : ScrollSnapAxis
   strictness : ScrollSnapStrictness
-} derive(Debug, Eq)
+}
 
 ///|
 let scroll_snap_type_none : ScrollSnapType = { axis: None, strictness: None, }
@@ -176,30 +188,34 @@ pub fn ScrollSnapType::snaps_y(self : ScrollSnapType) -> Bool {
 
 ///|
 /// CSS scroll-snap-align keywords
+#derive(Debug, Eq)
 pub(all) enum ScrollSnapAlign {
   None
   Start
   End
   Center
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS visibility property
+#derive(Debug, Eq)
 pub(all) enum Visibility {
   Visible // Element is visible (default)
   Hidden // Element is invisible but takes up space
   Collapse // Same as hidden for most elements
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS pointer-events property (minimum subset for browser hit testing).
+#derive(Debug, Eq)
 pub(all) enum PointerEvents {
   Auto
   None
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS margin-trim property
+#derive(Debug, Eq)
 pub(all) enum MarginTrim {
   None
   BlockStart
@@ -208,36 +224,40 @@ pub(all) enum MarginTrim {
   InlineStart
   InlineEnd
   Inline
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS multi-column column-fill property.
+#derive(Debug, Eq)
 pub(all) enum ColumnFill {
   Balance
   Auto
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS break-before property (minimum subset for multicol tests).
+#derive(Debug, Eq)
 pub(all) enum BreakBefore {
   Auto
   Column
   Avoid
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS break-inside property (minimum subset for multicol tests).
+#derive(Debug, Eq)
 pub(all) enum BreakInside {
   Auto
   Avoid
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS column-span property.
+#derive(Debug, Eq)
 pub(all) enum ColumnSpan {
   None
   All
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn MarginTrim::trim_block_start(self : MarginTrim) -> Bool {
@@ -257,21 +277,24 @@ pub fn MarginTrim::trim_block_end(self : MarginTrim) -> Bool {
 
 ///|
 /// CSS z-index property
+#derive(Debug, Eq)
 pub(all) enum ZIndex {
   Auto // Stacking order determined by DOM order
   Value(Int32) // Explicit stacking level
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS transform translate value (can be length or percent)
+#derive(Debug, Eq)
 pub(all) enum TranslateValue {
   Length(Double) // Fixed length in pixels
   Percent(Double) // Percentage of element's own dimension (0.0 - 1.0)
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS transform property - list of transform functions
 /// Supports a 2D subset for visual hit testing.
+#derive(Debug, Eq)
 pub(all) struct Transform {
   translate_x : TranslateValue // translateX or first arg of translate()
   translate_y : TranslateValue // translateY or second arg of translate()
@@ -290,7 +313,7 @@ pub(all) struct Transform {
   // matrix3d(): a 16-element column-major 4x4 matrix, or [] when not a 3D
   // matrix. Layout consumers that are 2D-only can ignore this.
   matrix3d : Array[Double]
-} derive(Debug, Eq)
+}
 
 ///|
 /// Whether this transform carries an explicit `matrix3d()`.
@@ -415,6 +438,7 @@ pub fn Transform::compute_translate_y(
 ///|
 /// CSS clip-path property subset used by paint and hit testing.
 /// Shape values are pixels; negative values encode percentages as fractions.
+#derive(Debug, Eq)
 pub(all) enum ClipPath {
   None
   Inset(Double, Double, Double, Double) // top, right, bottom, left
@@ -423,7 +447,7 @@ pub(all) enum ClipPath {
   Circle(Double, Double, Double) // radius, center-x, center-y
   Ellipse(Double, Double, Double, Double) // radius-x, radius-y, center-x, center-y
   Polygon(Array[(Double, Double)])
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ClipPath::none() -> ClipPath {
@@ -433,13 +457,14 @@ pub fn ClipPath::none() -> ClipPath {
 ///|
 /// CSS contain property - uses flags since multiple values can be combined
 /// e.g., "contain: layout paint" or "contain: strict"
+#derive(Debug, Eq)
 pub(all) struct Contain {
   size : Bool // Size containment - element size computed independently
   inline_size : Bool // Inline-size containment only (mutually exclusive with size)
   layout : Bool // Layout containment - isolates internal layout
   paint : Bool // Paint containment - clips overflow, creates stacking context
   style : Bool // Style containment - scopes counters/quotes
-} derive(Debug, Eq)
+}
 
 ///|
 /// Shared immutable `Contain` sentinels. `Contain` has no mutable fields, so a
@@ -559,6 +584,7 @@ pub fn Style::has_multicol(self : Style) -> Bool {
 
 ///|
 /// Vertical alignment for inline elements
+#derive(Debug, Eq)
 pub(all) enum VerticalAlign {
   Baseline // Align baseline (default, simplified to bottom for now)
   Top // Align to top of line box
@@ -568,7 +594,7 @@ pub(all) enum VerticalAlign {
   TextBottom // Align to bottom of parent's font (simplified to Bottom)
   Sub // Subscript position
   Super // Superscript position
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for BorderStyle with fn output(self, logger) {
@@ -871,6 +897,7 @@ pub impl Show for VerticalAlign with fn output(self, logger) {
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct BoxShadow {
   inset : Bool
   offset_x : Double
@@ -878,7 +905,7 @@ pub struct BoxShadow {
   blur_radius : Double
   spread_radius : Double
   color : @types.Color
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn BoxShadow::new(
@@ -895,6 +922,7 @@ pub fn BoxShadow::new(
 ///|
 /// CSS Style definition for layout computation
 /// All fields are mutable to support Yoga-like setter API
+#derive(Debug, Eq)
 pub(all) struct Style {
   mut display : @types.Display
   mut position : @types.Position
@@ -1058,7 +1086,7 @@ pub(all) struct Style {
   // Letter/word spacing
   mut letter_spacing : Double // in pixels, 0 = normal
   mut word_spacing : Double // in pixels, 0 = normal
-} derive(Debug, Eq)
+}
 
 ///|
 /// Compare only fields that can affect layout results.

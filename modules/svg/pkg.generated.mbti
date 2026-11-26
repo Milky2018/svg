@@ -25,6 +25,7 @@ pub fn render_svg_to_image(String, Int32, Int32) -> Image?
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Align {
   None
   XMinYMin
@@ -36,7 +37,7 @@ pub(all) enum Align {
   XMinYMax
   XMidYMax
   XMaxYMax
-} derive(Eq, @debug.Debug)
+}
 pub fn Align::equal(Self, Self) -> Bool
 pub fn Align::not_equal(Self, Self) -> Bool
 pub fn Align::output(Self, &Logger) -> Unit
@@ -44,6 +45,7 @@ pub fn Align::to_repr(Self) -> @debug.Repr
 pub fn Align::to_string(Self) -> String
 pub impl Show for Align
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BlendMode {
   Normal
   Multiply
@@ -61,7 +63,7 @@ pub(all) enum BlendMode {
   Saturation
   ColorMode
   Luminosity
-} derive(Eq, @debug.Debug)
+}
 pub fn BlendMode::equal(Self, Self) -> Bool
 pub fn BlendMode::not_equal(Self, Self) -> Bool
 pub fn BlendMode::to_repr(Self) -> @debug.Repr
@@ -93,20 +95,22 @@ pub(all) struct ClipPath {
 pub fn ClipPath::new(String, Shape) -> Self
 pub fn ClipPath::with_transform(String, Shape, Transform) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ClipPathUnits {
   UserSpaceOnUse
   ObjectBoundingBox
-} derive(Eq, @debug.Debug)
+}
 pub fn ClipPathUnits::equal(Self, Self) -> Bool
 pub fn ClipPathUnits::not_equal(Self, Self) -> Bool
 pub fn ClipPathUnits::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct Color {
   r : Int32
   g : Int32
   b : Int32
   a : Int32
-} derive(@debug.Debug)
+}
 pub fn Color::black() -> Self
 pub fn Color::is_transparent(Self) -> Bool
 pub fn Color::rgb(Int32, Int32, Int32) -> Self
@@ -115,31 +119,34 @@ pub fn Color::to_repr(Self) -> @debug.Repr
 pub fn Color::transparent() -> Self
 pub fn Color::white() -> Self
 
+#derive(@debug.Debug)
 pub(all) enum ComponentTransferFunction {
   TransferIdentity
   TransferTable(Array[Double])
   TransferDiscrete(Array[Double])
   TransferLinear(slope~ : Double, intercept~ : Double)
   TransferGamma(amplitude~ : Double, exponent~ : Double, offset~ : Double)
-} derive(@debug.Debug)
+}
 pub fn ComponentTransferFunction::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ElementState {
   hover : Bool
   focus : Bool
   active : Bool
   focus_visible : Bool
   focus_within : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn ElementState::equal(Self, Self) -> Bool
 pub fn ElementState::none() -> Self
 pub fn ElementState::not_equal(Self, Self) -> Bool
 pub fn ElementState::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FillRule {
   NonZero
   EvenOdd
-} derive(Eq, @debug.Debug)
+}
 pub fn FillRule::equal(Self, Self) -> Bool
 pub fn FillRule::not_equal(Self, Self) -> Bool
 pub fn FillRule::output(Self, &Logger) -> Unit
@@ -160,16 +167,18 @@ pub(all) enum Filter {
   ColorMatrix(FixedArray[Double])
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FilterChannel {
   ChannelR
   ChannelG
   ChannelB
   ChannelA
-} derive(Eq, @debug.Debug)
+}
 pub fn FilterChannel::equal(Self, Self) -> Bool
 pub fn FilterChannel::not_equal(Self, Self) -> Bool
 pub fn FilterChannel::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FilterCompositeOperator {
   CompositeOver
   CompositeIn
@@ -177,16 +186,17 @@ pub(all) enum FilterCompositeOperator {
   CompositeAtop
   CompositeXor
   CompositeArithmetic
-} derive(Eq, @debug.Debug)
+}
 pub fn FilterCompositeOperator::equal(Self, Self) -> Bool
 pub fn FilterCompositeOperator::not_equal(Self, Self) -> Bool
 pub fn FilterCompositeOperator::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FilterEdgeMode {
   EdgeDuplicate
   EdgeWrap
   EdgeNone
-} derive(Eq, @debug.Debug)
+}
 pub fn FilterEdgeMode::equal(Self, Self) -> Bool
 pub fn FilterEdgeMode::not_equal(Self, Self) -> Bool
 pub fn FilterEdgeMode::to_repr(Self) -> @debug.Repr
@@ -206,6 +216,7 @@ pub(all) struct FilterGraph {
   height_is_percent : Bool
 }
 
+#derive(@debug.Debug)
 pub(all) enum FilterGraphPrimitive {
   GraphColorMatrix(input~ : String, result~ : String, matrix~ : FixedArray[Double])
   GraphGaussianBlur(input~ : String, result~ : String, radius_x~ : Double, radius_y~ : Double)
@@ -223,14 +234,15 @@ pub(all) enum FilterGraphPrimitive {
   GraphImage(result~ : String, href~ : String, x~ : Double, y~ : Double, width~ : Double, height~ : Double)
   GraphDiffuseLighting(input~ : String, result~ : String, surface_scale~ : Double, diffuse_constant~ : Double, color~ : Color, light~ : FilterLight)
   GraphSpecularLighting(input~ : String, result~ : String, surface_scale~ : Double, specular_constant~ : Double, specular_exponent~ : Double, color~ : Color, light~ : FilterLight)
-} derive(@debug.Debug)
+}
 pub fn FilterGraphPrimitive::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum FilterLight {
   DistantLight(azimuth~ : Double, elevation~ : Double)
   PointLight(x~ : Double, y~ : Double, z~ : Double)
   SpotLight(x~ : Double, y~ : Double, z~ : Double, points_at_x~ : Double, points_at_y~ : Double, points_at_z~ : Double, exponent~ : Double, limiting_cone_angle~ : Double?)
-} derive(@debug.Debug)
+}
 pub fn FilterLight::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Gradient {
@@ -243,10 +255,11 @@ pub(all) struct GradientStop {
   color : Color
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum GradientUnits {
   UserSpaceOnUse
   ObjectBoundingBox
-} derive(Eq, @debug.Debug)
+}
 pub fn GradientUnits::equal(Self, Self) -> Bool
 pub fn GradientUnits::not_equal(Self, Self) -> Bool
 pub fn GradientUnits::to_repr(Self) -> @debug.Repr
@@ -262,28 +275,31 @@ pub fn Image::new(Int32, Int32) -> Self
 pub fn Image::set_pixel(Self, Int32, Int32, Color) -> Unit
 pub fn Image::width(Self) -> Int32
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ImageSampling {
   Nearest
   Bilinear
   Bicubic
-} derive(Eq, @debug.Debug)
+}
 pub fn ImageSampling::equal(Self, Self) -> Bool
 pub fn ImageSampling::not_equal(Self, Self) -> Bool
 pub fn ImageSampling::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Isolation {
   Auto
   Isolate
-} derive(Eq, @debug.Debug)
+}
 pub fn Isolation::equal(Self, Self) -> Bool
 pub fn Isolation::not_equal(Self, Self) -> Bool
 pub fn Isolation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LineCap {
   Butt
   Round
   Square
-} derive(Eq, @debug.Debug)
+}
 pub fn LineCap::equal(Self, Self) -> Bool
 pub fn LineCap::not_equal(Self, Self) -> Bool
 pub fn LineCap::output(Self, &Logger) -> Unit
@@ -291,11 +307,12 @@ pub fn LineCap::to_repr(Self) -> @debug.Repr
 pub fn LineCap::to_string(Self) -> String
 pub impl Show for LineCap
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LineJoin {
   Miter
   Round
   Bevel
-} derive(Eq, @debug.Debug)
+}
 pub fn LineJoin::equal(Self, Self) -> Bool
 pub fn LineJoin::not_equal(Self, Self) -> Bool
 pub fn LineJoin::output(Self, &Logger) -> Unit
@@ -359,10 +376,11 @@ pub(all) struct Mask {
 pub fn Mask::new(String, Array[SVGNode]) -> Self
 pub fn Mask::with_bounds(String, Array[SVGNode], Double, Double, Double, Double) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MaskType {
   Luminance
   Alpha
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskType::equal(Self, Self) -> Bool
 pub fn MaskType::not_equal(Self, Self) -> Bool
 pub fn MaskType::output(Self, &Logger) -> Unit
@@ -370,18 +388,20 @@ pub fn MaskType::to_repr(Self) -> @debug.Repr
 pub fn MaskType::to_string(Self) -> String
 pub impl Show for MaskType
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MaskUnits {
   UserSpaceOnUse
   ObjectBoundingBox
-} derive(Eq, @debug.Debug)
+}
 pub fn MaskUnits::equal(Self, Self) -> Bool
 pub fn MaskUnits::not_equal(Self, Self) -> Bool
 pub fn MaskUnits::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MeetOrSlice {
   Meet
   Slice
-} derive(Eq, @debug.Debug)
+}
 pub fn MeetOrSlice::equal(Self, Self) -> Bool
 pub fn MeetOrSlice::not_equal(Self, Self) -> Bool
 pub fn MeetOrSlice::output(Self, &Logger) -> Unit
@@ -389,10 +409,11 @@ pub fn MeetOrSlice::to_repr(Self) -> @debug.Repr
 pub fn MeetOrSlice::to_string(Self) -> String
 pub impl Show for MeetOrSlice
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MorphologyOperator {
   MorphologyErode
   MorphologyDilate
-} derive(Eq, @debug.Debug)
+}
 pub fn MorphologyOperator::equal(Self, Self) -> Bool
 pub fn MorphologyOperator::not_equal(Self, Self) -> Bool
 pub fn MorphologyOperator::to_repr(Self) -> @debug.Repr
@@ -412,19 +433,21 @@ pub(all) enum PaintFallback {
   CurrentColor
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PaintOrder {
   order : Array[PaintOrderItem]
-} derive(Eq, @debug.Debug)
+}
 pub fn PaintOrder::default() -> Self
 pub fn PaintOrder::equal(Self, Self) -> Bool
 pub fn PaintOrder::not_equal(Self, Self) -> Bool
 pub fn PaintOrder::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PaintOrderItem {
   Fill
   Stroke
   Markers
-} derive(Eq, @debug.Debug)
+}
 pub fn PaintOrderItem::equal(Self, Self) -> Bool
 pub fn PaintOrderItem::not_equal(Self, Self) -> Bool
 pub fn PaintOrderItem::output(Self, &Logger) -> Unit
@@ -432,6 +455,7 @@ pub fn PaintOrderItem::to_repr(Self) -> @debug.Repr
 pub fn PaintOrderItem::to_string(Self) -> String
 pub impl Show for PaintOrderItem
 
+#derive(@debug.Debug)
 pub(all) enum PathCommand {
   MoveTo(Double, Double)
   LineTo(Double, Double)
@@ -452,7 +476,7 @@ pub(all) enum PathCommand {
   QuadraticCurveToRel(Double, Double, Double, Double)
   SmoothQuadraticCurveToRel(Double, Double)
   ArcToRel(Double, Double, Double, Bool, Bool, Double, Double)
-} derive(@debug.Debug)
+}
 pub fn PathCommand::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Pattern {
@@ -475,10 +499,11 @@ pub(all) enum PatternUnits {
   ObjectBoundingBox
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PreferredColorScheme {
   Light
   Dark
-} derive(Eq, @debug.Debug)
+}
 pub fn PreferredColorScheme::equal(Self, Self) -> Bool
 pub fn PreferredColorScheme::not_equal(Self, Self) -> Bool
 pub fn PreferredColorScheme::to_repr(Self) -> @debug.Repr
@@ -509,12 +534,13 @@ pub(all) struct RenderDiagnostic {
   node_id : String
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RenderDiagnosticKind {
   ParseFailed
   ResourceUnresolved
   ResourceCycle
   ResourceLimitExceeded
-} derive(Eq, @debug.Debug)
+}
 pub fn RenderDiagnosticKind::equal(Self, Self) -> Bool
 pub fn RenderDiagnosticKind::not_equal(Self, Self) -> Bool
 pub fn RenderDiagnosticKind::to_repr(Self) -> @debug.Repr
@@ -545,13 +571,14 @@ pub(all) struct RenderResult {
   diagnostics : Array[RenderDiagnostic]
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RenderStage {
   Document
   Stylesheet
   Paint
   Image
   Effects
-} derive(Eq, @debug.Debug)
+}
 pub fn RenderStage::equal(Self, Self) -> Bool
 pub fn RenderStage::not_equal(Self, Self) -> Bool
 pub fn RenderStage::to_repr(Self) -> @debug.Repr
@@ -608,6 +635,7 @@ pub fn SVGNode::set_clip_path(Self, String) -> Unit
 pub fn SVGNode::set_filter_graph(Self, String) -> Unit
 pub fn SVGNode::set_mask(Self, String) -> Unit
 
+#derive(@debug.Debug)
 pub(all) enum Shape {
   Rect(x~ : Double, y~ : Double, width~ : Double, height~ : Double, rx~ : Double, ry~ : Double)
   Circle(cx~ : Double, cy~ : Double, r~ : Double)
@@ -619,14 +647,15 @@ pub(all) enum Shape {
   Text(x~ : Double, y~ : Double, text~ : String, font_size~ : Double)
   Image(x~ : Double, y~ : Double, width~ : Double, height~ : Double, href~ : String)
   Group
-} derive(@debug.Debug)
+}
 pub fn Shape::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SpreadMethod {
   Pad
   Repeat
   Reflect
-} derive(Eq, @debug.Debug)
+}
 pub fn SpreadMethod::equal(Self, Self) -> Bool
 pub fn SpreadMethod::not_equal(Self, Self) -> Bool
 pub fn SpreadMethod::to_repr(Self) -> @debug.Repr
@@ -655,10 +684,11 @@ pub(all) struct Symbol {
 pub fn Symbol::new(String, SVGNode) -> Self
 pub fn Symbol::with_viewbox(String, SVGNode, ViewBox) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TextResourceKind {
   Stylesheet
   SvgDocument
-} derive(Eq, @debug.Debug)
+}
 pub fn TextResourceKind::equal(Self, Self) -> Bool
 pub fn TextResourceKind::not_equal(Self, Self) -> Bool
 pub fn TextResourceKind::to_repr(Self) -> @debug.Repr

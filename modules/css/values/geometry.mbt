@@ -89,12 +89,13 @@ pub fn[T, U] Point::map(self : Point[T], f : (T) -> U) -> Point[U] {
 ///|
 /// Rectangle with left, right, top, bottom edges
 /// Used for margin, padding, border, inset
+#derive(Debug, Eq)
 pub(all) struct Rect[T] {
   left : T
   right : T
   top : T
   bottom : T
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn[T] Rect::new(left : T, right : T, top : T, bottom : T) -> Rect[T] {

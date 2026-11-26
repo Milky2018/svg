@@ -122,13 +122,14 @@ pub fn Element::set_sibling_info(Self, Int32, Int32) -> Self
 pub fn Element::with_classes(String, Array[String]) -> Self
 pub fn Element::with_id(String, String) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ForcedPseudoStates {
   hover : Bool
   focus : Bool
   active : Bool
   focus_visible : Bool
   focus_within : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn ForcedPseudoStates::equal(Self, Self) -> Bool
 pub fn ForcedPseudoStates::is_empty(Self) -> Bool
 pub fn ForcedPseudoStates::none() -> Self
@@ -249,11 +250,12 @@ pub fn SimpleSelector::output(Self, &Logger) -> Unit
 pub fn SimpleSelector::to_string(Self) -> String
 pub impl Show for SimpleSelector
 
+#derive(Compare, Eq)
 pub(all) struct Specificity {
   a : Int32
   b : Int32
   c : Int32
-} derive(Compare, Eq)
+}
 pub fn Specificity::add(Self, Self) -> Self
 pub fn Specificity::compare(Self, Self) -> Int32
 pub fn Specificity::compare_to(Self, Self) -> Int32

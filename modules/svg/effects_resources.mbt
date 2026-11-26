@@ -15,10 +15,11 @@ pub(all) struct ClipPath {
 
 ///|
 /// Clip path units for coordinate system
+#derive(Debug, Eq)
 pub(all) enum ClipPathUnits {
   UserSpaceOnUse
   ObjectBoundingBox
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ClipPath::new(id : String, shape : Shape) -> ClipPath {
@@ -75,17 +76,19 @@ fn ClipPathRegistry::get(self : ClipPathRegistry, id : String) -> ClipPath? {
 
 ///|
 /// Mask content units
+#derive(Debug, Eq)
 pub(all) enum MaskUnits {
   UserSpaceOnUse // Coordinates relative to current user space
   ObjectBoundingBox // Coordinates relative to bounding box (0-1)
-} derive(Debug, Eq)
+}
 
 ///|
 /// Mask type - how mask values are interpreted
+#derive(Debug, Eq)
 pub(all) enum MaskType {
   Luminance // Use luminance (brightness) as mask value
   Alpha // Use alpha channel as mask value
-} derive(Debug, Eq)
+}
 
 ///|
 /// Mask definition for transparency masking
@@ -106,24 +109,25 @@ pub(all) struct Mask {
 }
 
 ///|
+#derive(Debug)
 pub(all) enum FilterGraphPrimitive {
   GraphColorMatrix(
     input~ : String,
     result~ : String,
-    matrix~ : FixedArray[Double]
+    matrix~ : FixedArray[Double],
   )
   GraphGaussianBlur(
     input~ : String,
     result~ : String,
     radius_x~ : Double,
-    radius_y~ : Double
+    radius_y~ : Double,
   )
   GraphOffset(input~ : String, result~ : String, dx~ : Double, dy~ : Double)
   GraphBlend(
     input~ : String,
     input2~ : String,
     result~ : String,
-    mode~ : BlendMode
+    mode~ : BlendMode,
   )
   GraphComposite(
     input~ : String,
@@ -133,7 +137,7 @@ pub(all) enum FilterGraphPrimitive {
     k1~ : Double,
     k2~ : Double,
     k3~ : Double,
-    k4~ : Double
+    k4~ : Double,
   )
   GraphFlood(result~ : String, color~ : Color)
   GraphMerge(result~ : String, inputs~ : Array[String])
@@ -143,14 +147,14 @@ pub(all) enum FilterGraphPrimitive {
     red~ : ComponentTransferFunction,
     green~ : ComponentTransferFunction,
     blue~ : ComponentTransferFunction,
-    alpha~ : ComponentTransferFunction
+    alpha~ : ComponentTransferFunction,
   )
   GraphMorphology(
     input~ : String,
     result~ : String,
     radius_x~ : Double,
     radius_y~ : Double,
-    operator~ : MorphologyOperator
+    operator~ : MorphologyOperator,
   )
   GraphConvolveMatrix(
     input~ : String,
@@ -163,7 +167,7 @@ pub(all) enum FilterGraphPrimitive {
     target_x~ : Int32,
     target_y~ : Int32,
     edge_mode~ : FilterEdgeMode,
-    preserve_alpha~ : Bool
+    preserve_alpha~ : Bool,
   )
   GraphDisplacementMap(
     input~ : String,
@@ -171,7 +175,7 @@ pub(all) enum FilterGraphPrimitive {
     result~ : String,
     scale~ : Double,
     x_channel~ : FilterChannel,
-    y_channel~ : FilterChannel
+    y_channel~ : FilterChannel,
   )
   GraphTurbulence(
     result~ : String,
@@ -180,7 +184,7 @@ pub(all) enum FilterGraphPrimitive {
     octaves~ : Int32,
     seed~ : Double,
     stitch~ : Bool,
-    fractal_noise~ : Bool
+    fractal_noise~ : Bool,
   )
   GraphTile(input~ : String, result~ : String)
   GraphImage(
@@ -189,7 +193,7 @@ pub(all) enum FilterGraphPrimitive {
     x~ : Double,
     y~ : Double,
     width~ : Double,
-    height~ : Double
+    height~ : Double,
   )
   GraphDiffuseLighting(
     input~ : String,
@@ -197,7 +201,7 @@ pub(all) enum FilterGraphPrimitive {
     surface_scale~ : Double,
     diffuse_constant~ : Double,
     color~ : Color,
-    light~ : FilterLight
+    light~ : FilterLight,
   )
   GraphSpecularLighting(
     input~ : String,
@@ -206,41 +210,46 @@ pub(all) enum FilterGraphPrimitive {
     specular_constant~ : Double,
     specular_exponent~ : Double,
     color~ : Color,
-    light~ : FilterLight
+    light~ : FilterLight,
   )
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) enum ComponentTransferFunction {
   TransferIdentity
   TransferTable(Array[Double])
   TransferDiscrete(Array[Double])
   TransferLinear(slope~ : Double, intercept~ : Double)
   TransferGamma(amplitude~ : Double, exponent~ : Double, offset~ : Double)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum MorphologyOperator {
   MorphologyErode
   MorphologyDilate
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum FilterEdgeMode {
   EdgeDuplicate
   EdgeWrap
   EdgeNone
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum FilterChannel {
   ChannelR
   ChannelG
   ChannelB
   ChannelA
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug)
 pub(all) enum FilterLight {
   DistantLight(azimuth~ : Double, elevation~ : Double)
   PointLight(x~ : Double, y~ : Double, z~ : Double)
@@ -252,11 +261,12 @@ pub(all) enum FilterLight {
     points_at_y~ : Double,
     points_at_z~ : Double,
     exponent~ : Double,
-    limiting_cone_angle~ : Double?
+    limiting_cone_angle~ : Double?,
   )
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum FilterCompositeOperator {
   CompositeOver
   CompositeIn
@@ -264,7 +274,7 @@ pub(all) enum FilterCompositeOperator {
   CompositeAtop
   CompositeXor
   CompositeArithmetic
-} derive(Debug, Eq)
+}
 
 ///|
 pub(all) struct FilterGraph {

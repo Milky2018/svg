@@ -4,10 +4,11 @@
 
 ///|
 /// Color scheme preference
+#derive(Eq, Debug)
 pub(all) enum ColorScheme {
   Light
   Dark
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for ColorScheme with fn output(self, logger) {

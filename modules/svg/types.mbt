@@ -4,12 +4,13 @@
 
 ///|
 /// RGB Color (0-255 range)
+#derive(Debug)
 pub(all) struct Color {
   r : Int32
   g : Int32
   b : Int32
   a : Int32 // Alpha (0-255, 255 = opaque)
-} derive(Debug)
+}
 
 ///|
 pub fn Color::rgb(r : Int32, g : Int32, b : Int32) -> Color {
@@ -78,6 +79,7 @@ pub(all) struct ViewBox {
 
 ///|
 /// preserveAspectRatio alignment values
+#derive(Debug, Eq)
 pub(all) enum Align {
   None // No forced uniform scaling
   XMinYMin
@@ -89,14 +91,15 @@ pub(all) enum Align {
   XMinYMax
   XMidYMax
   XMaxYMax
-} derive(Debug, Eq)
+}
 
 ///|
 /// preserveAspectRatio meet/slice
+#derive(Debug, Eq)
 pub(all) enum MeetOrSlice {
   Meet // Scale to fit entirely (default)
   Slice // Scale to cover entirely
-} derive(Debug, Eq)
+}
 
 ///|
 /// Complete preserveAspectRatio setting
@@ -172,6 +175,7 @@ fn get_alignment_factors(align : Align) -> (Double, Double) {
 
 ///|
 /// SVG path commands (full SVG 1.1 spec)
+#derive(Debug)
 pub(all) enum PathCommand {
   // Absolute commands
   MoveTo(Double, Double) // M x y
@@ -194,10 +198,11 @@ pub(all) enum PathCommand {
   QuadraticCurveToRel(Double, Double, Double, Double) // q dx1 dy1 dx dy
   SmoothQuadraticCurveToRel(Double, Double) // t dx dy
   ArcToRel(Double, Double, Double, Bool, Bool, Double, Double) // a rx ry rotation large-arc sweep dx dy
-} derive(Debug)
+}
 
 ///|
 /// SVG shape primitives
+#derive(Debug)
 pub(all) enum Shape {
   Rect(
     x~ : Double,
@@ -205,7 +210,7 @@ pub(all) enum Shape {
     width~ : Double,
     height~ : Double,
     rx~ : Double,
-    ry~ : Double
+    ry~ : Double,
   )
   Circle(cx~ : Double, cy~ : Double, r~ : Double)
   Ellipse(cx~ : Double, cy~ : Double, rx~ : Double, ry~ : Double)
@@ -219,17 +224,18 @@ pub(all) enum Shape {
     y~ : Double,
     width~ : Double,
     height~ : Double,
-    href~ : String
+    href~ : String,
   )
   Group // Container for children
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum ImageSampling {
   Nearest
   Bilinear
   Bicubic
-} derive(Debug, Eq)
+}
 
 ///|
 /// Gradient stop (position 0.0-1.0 and color)
@@ -307,18 +313,20 @@ fn LinearGradient::color_at(self : LinearGradient, t : Double) -> Color {
 
 ///|
 /// How gradient extends beyond its bounds
+#derive(Debug, Eq)
 pub(all) enum SpreadMethod {
   Pad // Extend with end colors (default)
   Repeat // Repeat pattern
   Reflect // Mirror pattern
-} derive(Debug, Eq)
+}
 
 ///|
 /// Gradient units coordinate space
+#derive(Debug, Eq)
 pub(all) enum GradientUnits {
   UserSpaceOnUse
   ObjectBoundingBox
-} derive(Debug, Eq)
+}
 
 ///|
 /// Paint style (fill or stroke)
@@ -367,39 +375,44 @@ pub fn StrokeStyle::default() -> StrokeStyle {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum LineCap {
   Butt
   Round
   Square
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum LineJoin {
   Miter
   Round
   Bevel
-} derive(Debug, Eq)
+}
 
 ///|
 /// Fill rule for paths and polygons
+#derive(Debug, Eq)
 pub(all) enum FillRule {
   NonZero // Default
   EvenOdd
-} derive(Debug, Eq)
+}
 
 ///|
 /// SVG paint-order components.
+#derive(Debug, Eq)
 pub(all) enum PaintOrderItem {
   Fill
   Stroke
   Markers
-} derive(Debug, Eq)
+}
 
 ///|
 /// SVG paint-order specification.
+#derive(Debug, Eq)
 pub(all) struct PaintOrder {
   order : Array[PaintOrderItem]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn PaintOrder::default() -> PaintOrder {

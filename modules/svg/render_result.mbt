@@ -1,19 +1,21 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum RenderDiagnosticKind {
   ParseFailed
   ResourceUnresolved
   ResourceCycle
   ResourceLimitExceeded
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum RenderStage {
   Document
   Stylesheet
   Paint
   Image
   Effects
-} derive(Debug, Eq)
+}
 
 ///|
 pub(all) struct RenderDiagnostic {
@@ -24,25 +26,28 @@ pub(all) struct RenderDiagnostic {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum TextResourceKind {
   Stylesheet
   SvgDocument
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum PreferredColorScheme {
   Light
   Dark
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct ElementState {
   hover : Bool
   focus : Bool
   active : Bool
   focus_visible : Bool
   focus_within : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ElementState::none() -> ElementState {

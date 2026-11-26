@@ -18,11 +18,12 @@ pub fn parse_easing(value : String) -> Easing? {
 
 ///|
 /// CSS comparison/math function selector for min() / max() / clamp().
+#derive(Eq, Debug)
 pub(all) enum MathOp {
   Min
   Max
   Clamp
-} derive(Eq, Debug)
+}
 
 ///|
 /// Apply a min()/max()/clamp() reduction over already-resolved scalar values.
@@ -66,6 +67,7 @@ pub fn apply_math_op(op : MathOp, vals : Array[Double]) -> Double {
 
 ///|
 /// CSS dimension value: length, percentage, auto, or intrinsic sizing keywords
+#derive(Debug, Eq)
 pub(all) enum Dimension {
   Length(Double)
   Percent(Double) // 0.0 to 1.0
@@ -82,7 +84,7 @@ pub(all) enum Dimension {
   // be ordered until a containing-block basis is known. Each argument is a
   // linear (px, percent_ratio) form. Resolved at layout time like Calc.
   MathFn(MathOp, Array[(Double, Double)])
-} derive(Debug, Eq)
+}
 
 ///|
 /// Check if dimension equals a specific length value

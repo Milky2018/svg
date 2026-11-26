@@ -1,20 +1,22 @@
 ///|
 /// Working color spaces used by internal rendering surfaces.
+#derive(Eq)
 #warnings("-unused_constructor-unused_value")
 priv enum WorkingColorSpace {
   SRGB
   LinearRGB
-} derive(Eq)
+}
 
 ///|
 /// A premultiplied RGBA color with channels in the range 0...65535.
+#derive(Eq)
 #warnings("-unused_value")
 priv struct PremulColor16 {
   r : Int32
   g : Int32
   b : Int32
   a : Int32
-} derive(Eq)
+}
 
 ///|
 fn transparent_premul16() -> PremulColor16 {

@@ -4,34 +4,38 @@
 
 ///|
 /// Media type (screen, print, all, etc.)
+#derive(Eq, Debug)
 pub enum MediaType {
   All
   Screen
   Print
   Speech
-} derive(Eq, Debug)
+}
 
 ///|
 /// Comparison operator for range queries
+#derive(Eq, Debug)
 pub enum RangeOp {
   Eq // =
   Lt // <
   Le // <=
   Gt // >
   Ge // >=
-} derive(Eq, Debug)
+}
 
 ///|
 /// Media feature value
+#derive(Eq, Debug)
 pub enum MediaValue {
   Number(Double)
   Dimension(Double, String) // value and unit (e.g., 768px, 2dppx)
   Ratio(Int32, Int32) // e.g., 16/9
   Ident(String) // e.g., landscape, portrait
-} derive(Eq, Debug)
+}
 
 ///|
 /// Media feature (e.g., width, height, color, etc.)
+#derive(Eq, Debug)
 pub enum MediaFeature {
   // Boolean features (no value)
   Color
@@ -66,10 +70,11 @@ pub enum MediaFeature {
   PrefersReducedMotion(String) // reduce | no-preference
   // Generic feature for unknown features
   Custom(String, MediaValue?)
-} derive(Eq, Debug)
+}
 
 ///|
 /// A complete media query
+#derive(Eq, Debug)
 pub struct MediaQuery {
   /// "not" modifier
   negated : Bool
@@ -79,7 +84,7 @@ pub struct MediaQuery {
   media_type : MediaType?
   /// The conditions (features)
   conditions : Array[MediaFeature]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Create a default media query (matches all)
@@ -89,9 +94,10 @@ pub fn MediaQuery::default() -> MediaQuery {
 
 ///|
 /// A list of media queries (comma-separated in CSS)
+#derive(Eq, Debug)
 pub struct MediaQueryList {
   queries : Array[MediaQuery]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Create an empty media query list

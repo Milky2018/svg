@@ -569,7 +569,7 @@ fn filter_light_vector(
       points_at_y~,
       points_at_z~,
       exponent~,
-      limiting_cone_angle~
+      limiting_cone_angle~,
     ) => {
       let vector = normalize_filter_vector(
         light_x - x,
@@ -753,7 +753,7 @@ fn resolve_filter_light(
       points_at_y~,
       points_at_z~,
       exponent~,
-      limiting_cone_angle~
+      limiting_cone_angle~,
     ) =>
       SpotLight(
         x=filter_primitive_position_x(graph, x, target, origin_x),
@@ -1039,7 +1039,7 @@ fn evaluate_filter_graph(
         target_x~,
         target_y~,
         edge_mode~,
-        preserve_alpha~
+        preserve_alpha~,
       ) =>
         (
           convolve_filter_image(
@@ -1064,7 +1064,7 @@ fn evaluate_filter_graph(
         result~,
         scale~,
         x_channel~,
-        y_channel~
+        y_channel~,
       ) =>
         (
           displacement_filter_image(
@@ -1088,7 +1088,7 @@ fn evaluate_filter_graph(
         octaves~,
         seed~,
         stitch=_,
-        fractal_noise~
+        fractal_noise~,
       ) => {
         let frequency_x = match graph.primitive_units {
           ObjectBoundingBox =>
@@ -1150,7 +1150,7 @@ fn evaluate_filter_graph(
         surface_scale~,
         diffuse_constant~,
         color~,
-        light~
+        light~,
       ) =>
         (
           lighting_filter_image(
@@ -1175,7 +1175,7 @@ fn evaluate_filter_graph(
         specular_constant~,
         specular_exponent~,
         color~,
-        light~
+        light~,
       ) =>
         (
           lighting_filter_image(

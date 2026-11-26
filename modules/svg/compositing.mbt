@@ -4,6 +4,7 @@
 
 ///|
 /// CSS mix-blend-mode values
+#derive(Debug, Eq)
 pub(all) enum BlendMode {
   Normal
   Multiply
@@ -21,14 +22,15 @@ pub(all) enum BlendMode {
   Saturation
   ColorMode // 'color' in CSS
   Luminosity
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS isolation values
+#derive(Debug, Eq)
 pub(all) enum Isolation {
   Auto
   Isolate
-} derive(Debug, Eq)
+}
 
 ///|
 /// Blend two colors using the specified blend mode
